@@ -1,0 +1,24 @@
+---
+title: Deliverable title
+deliverable: D6.X
+version: Version 1.0
+author: Lead beneficiary, authors
+date: DD Month YYYY
+toc: true
+format:
+  twinrise-pdf:
+    classoption: [deliverable]
+  twinrise-docx: default
+---
+
+# Introduction
+
+Body text in Schibsted Grotesk, indigo.
+
+## Scope
+
+Body text.
+
+# Results
+
+Body text.

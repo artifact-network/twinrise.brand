@@ -1,0 +1,57 @@
+stages: [test, build, deploy]
+
+include:
+  - project: artifact-network/commons/ci-templates
+    ref: v1.8
+    file:
+      - templates/python-lint.yml
+      - templates/secret-detection.yml
+      - templates/mirror-public.yml
+
+# uv, TeX Live (LuaLaTeX, epstopdf), librsvg and Quarto.
+.toolchain:
+  image: ghcr.io/astral-sh/uv:0.5.11-python3.12-bookworm@sha256:88eaae520f2150e7da6cc0df0b170bf06ee25385b29f139b1dfa4221965b8e54
+  variables:
+    QUARTO_VERSION: "1.7.31"
+    QUARTO_SHA256: 20712d1a36453f93e580066a7a4ae376346bc318ae3937a78ca7ef22009ca2d4
+    DEBIAN_FRONTEND: noninteractive
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends curl ca-certificates
+      librsvg2-bin ghostscript latexmk texlive-luatex texlive-latex-extra
+      texlive-pictures texlive-font-utils lmodern > /dev/null
+    - curl -sSfLo /tmp/quarto.deb "https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-linux-amd64.deb"
+    - echo "${QUARTO_SHA256}  /tmp/quarto.deb" | sha256sum -c -
+    - dpkg -i /tmp/quarto.deb > /dev/null
+
+tests:
+  extends: .toolchain
+  stage: test
+  script:
+    - uv run pytest
+
+examples:
+  extends: .toolchain
+  stage: build
+  script:
+    - uv run twinrise-brand build
+    - uv run twinrise-brand examples
+  artifacts:
+    expire_in: 30 days
+    paths:
+      - dist/latex/examples/out/*.pdf
+      - dist/quarto/examples/*.pdf
+      - dist/quarto/examples/*.docx
+
+archive:
+  extends: .toolchain
+  stage: build
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+(\.\d+)?$/
+  script:
+    - test "v$(uv run python -c 'import twinrise_brand as t; print(t.__version__)')" = "$CI_COMMIT_TAG"
+    - uv run twinrise-brand build
+    - uv run twinrise-brand archive
+  artifacts:
+    paths:
+      - twinrise-brand-*.zip

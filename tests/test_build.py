@@ -1,0 +1,36 @@
+import json
+import zipfile
+
+from twinrise_brand import cli, load
+
+
+def test_build_and_contrast(tmp_path):
+    dist = cli.build(tmp_path / "dist")
+    assert cli.check(dist) == []
+    brand = load()
+    data = json.loads((dist / "tokens" / "twinrise.json").read_text())
+    assert data["palette"]["indigo"] == "#" + brand.hex("indigo")
+    assert brand.grant in (dist / "latex" / "twinrise-brand.sty").read_text()
+    with zipfile.ZipFile(dist / "tokens" / "TwinRISE.thmx") as z:
+        theme = z.read("theme/theme/theme1.xml").decode()
+    assert brand.hex("sunrise") in theme
+    word = dist / "word"
+    for name in (cli.REPORT, cli.SHORT):
+        with zipfile.ZipFile(word / name) as z:
+            footer = "".join(
+                z.read(n).decode()
+                for n in z.namelist()
+                if n.startswith("word/footer")
+            )
+        assert brand.grant in footer
+    with zipfile.ZipFile(word / cli.SHORT) as z:
+        assert "Views and opinions" in z.read("word/document.xml").decode()
+    assert len(list((dist / "logos" / "png").glob("*.png"))) == 14
+
+
+def test_archive(tmp_path):
+    dist = cli.build(tmp_path / "dist")
+    out = cli.archive(dist)
+    with zipfile.ZipFile(out) as z:
+        names = z.namelist()
+    assert any(n.endswith("twinrise.cls") for n in names)

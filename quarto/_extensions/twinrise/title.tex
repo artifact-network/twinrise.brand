@@ -1,0 +1,14 @@
+$if(title)$
+\title{$title$}
+$endif$
+\author{$for(authors)$$it.name.literal$$sep$, $endfor$}
+\date{$date$}
+$if(kicker)$
+\kicker{$kicker$}
+$endif$
+$if(version)$
+\version{$version$}
+$endif$
+$if(deliverable)$
+\deliverable{$deliverable$}
+$endif$

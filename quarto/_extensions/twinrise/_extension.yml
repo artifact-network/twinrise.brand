@@ -1,0 +1,25 @@
+title: TwinRISE
+author: TwinRISE consortium
+version: 1.0.0
+quarto-required: ">=1.6.0"
+contributes:
+  formats:
+    docx:
+      reference-doc: twinrise-reference.docx
+      number-sections: true
+    pdf:
+      pdf-engine: lualatex
+      documentclass: twinrise
+      number-sections: true
+      template-partials:
+        - title.tex
+      format-resources:
+        - twinrise.cls
+        - twinrise-brand.sty
+        - SchibstedGrotesk-Regular.ttf
+        - SchibstedGrotesk-Bold.ttf
+        - SchibstedGrotesk-Italic.ttf
+        - SchibstedGrotesk-BoldItalic.ttf
+        - twinrise_logo-light.pdf
+        - twinrise_logo-dark.pdf
+        - eu_funded-pos.pdf
