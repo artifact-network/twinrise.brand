@@ -34,3 +34,5 @@ def test_archive(tmp_path):
     with zipfile.ZipFile(out) as z:
         names = z.namelist()
     assert any(n.endswith("twinrise.cls") for n in names)
+    root = out.stem
+    assert {f"{root}/README.md", f"{root}/LICENSE"} <= set(names)

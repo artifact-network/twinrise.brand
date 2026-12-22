@@ -117,10 +117,12 @@ def examples(dist=DIST):
 
 
 def archive(dist=DIST):
-    """Zip dist into twinrise-brand-<version>.zip next to it."""
+    """Zip dist, README and LICENSE into twinrise-brand-<version>.zip."""
     name = f"twinrise-brand-{__version__}"
     out = dist.parent / f"{name}.zip"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in ("README.md", "LICENSE"):
+            z.write(ROOT / f, f"{name}/{f}")
         for f in sorted(dist.rglob("*")):
             if f.is_file() and "out" not in f.relative_to(dist).parts:
                 z.write(f, f"{name}/{f.relative_to(dist)}")

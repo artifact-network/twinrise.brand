@@ -59,7 +59,7 @@ lines, `##` chapter, `###` section, `-` bullets, `1.` items, `>` box,
 uv run twinrise-brand document note.md note.docx
 ```
 
-LaTeX (LuaLaTeX or XeLaTeX): copy the files of `dist/latex/` next to
+LaTeX (LuaLaTeX or XeLaTeX): copy the files of `latex/` (`dist/latex/` in a build) next to
 the document.
 
 ```latex
@@ -74,7 +74,7 @@ the document.
 \end{document}
 ```
 
-Quarto: copy `dist/quarto/_extensions/` into the project.
+Quarto: copy `quarto/_extensions/` (`dist/quarto/_extensions/` in a build) into the project.
 
 ```yaml
 title: Deliverable title
