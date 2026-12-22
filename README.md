@@ -4,6 +4,7 @@ Logos, fonts, colours and document templates (Word, LaTeX, Quarto) of
 TwinRISE, Horizon Europe grant 101287548.
 
 - Reference repository: `https://gitlab.in2p3.fr/artifact-network/twinrise/brand`
+- Read-only mirrors: `https://gitlab.cern.ch/artifact-network/twinrise/brand`, `https://github.com/artifact-network/twinrise.brand`
 - Brand reference: TwinRISE Brand System, https://brands.benjung.com/twinrise (communication team)
 - Slides: `charter-slides`, charter `TwinRISE` (pptx, Beamer, revealjs)
 
