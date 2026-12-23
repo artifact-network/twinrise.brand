@@ -47,6 +47,8 @@
 \setlength{\parskip}{0.55em}
 \AtBeginDocument{\color{tr-text-body}}
 \AtBeginDocument{\@ifpackageloaded{url}{\urlstyle{same}}{}}
+% One space after a full stop, as in the Word templates.
+\frenchspacing
 
 % Font size of a text element of project.yml, in pt.
 \newcommand\tr@size[1]{%
