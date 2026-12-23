@@ -258,7 +258,7 @@ class Brander:
                 emblem.append(frag(f"<w:r>{rpr}{xml}</w:r>"))
 
     def fix_fonts(self, font_table, parts, rels):
-        """Arial fallback for Schibsted Grotesk, and the font embedded."""
+        """Arial fallback for Schibsted Grotesk; embed the font."""
         root = font_table.getroot()
         f = root.find(f"w:font[@w:name='{FAMILY}']", NS)
         if f is None:
@@ -463,7 +463,7 @@ def add_heading_numbering(numbering):
 
 
 def obfuscate(data, key):
-    """ECMA-376 font obfuscation: XOR the first 32 bytes with the key."""
+    """ECMA-376 font obfuscation: XOR the first 32 bytes with key."""
     k = bytes.fromhex(key.strip("{}").replace("-", ""))[::-1]
     head = bytes(b ^ k[i % 16] for i, b in enumerate(data[:32]))
     return head + data[32:]

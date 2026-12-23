@@ -1,12 +1,12 @@
 # TwinRISE brand kit
 
-Logos, fonts, colours and document templates (Word, LaTeX, Quarto) of
-TwinRISE, Horizon Europe grant 101287548.
+Logos, fonts, colours, document templates (Word, LaTeX, Quarto) and
+the slides charter (PowerPoint, Beamer, revealjs) of TwinRISE, Horizon
+Europe grant 101287548.
 
 - Reference repository: `https://gitlab.in2p3.fr/artifact-network/twinrise/brand`
 - Read-only mirrors: `https://gitlab.cern.ch/artifact-network/twinrise/brand`, `https://github.com/artifact-network/twinrise.brand`
 - Brand reference: TwinRISE Brand System, https://brands.benjung.com/twinrise (communication team)
-- Slides: `charter-slides`, charter `TwinRISE` (pptx, Beamer, revealjs)
 
 ## Contents
 
@@ -21,6 +21,7 @@ TwinRISE, Horizon Europe grant 101287548.
 | | `tokens/twinrise.css`, `twinrise.json`, `twinrise-brand.sty`, `TwinRISE.thmx` (Office theme) |
 | `latex/twinrise.cls` | `latex/` class, style, fonts, logos, examples |
 | `quarto/_extensions/twinrise` | `quarto/_extensions/twinrise` (formats `twinrise-pdf`, `twinrise-docx`) |
+| `slides/` (designer's `TwinRISE-template.pptx`, `charter.yml`) | `slides/` charter, built extension in `slides/build/_extensions/TwinRISE` (formats `TwinRISE-pptx`, `TwinRISE-beamer`, `TwinRISE-revealjs`) |
 
 Layout rules in every template: one footer line on every page (EU
 emblem, grant number, page number); the MGA Art. 17.3 disclaimer once
@@ -40,6 +41,14 @@ uv run twinrise-brand build      # dist/
 uv run twinrise-brand check      # contrast of project.yml and dist/*.docx
 uv run twinrise-brand examples   # LaTeX and Quarto examples
 uv run twinrise-brand archive    # twinrise-brand-<version>.zip
+```
+
+Slides charter, after a change to `slides/` or `brand.yml` (needs
+Microsoft PowerPoint on macOS and poppler; PowerPoint draws the
+backgrounds, so `slides/build/` is committed):
+
+```sh
+uv run twinrise-brand slides <path to a charter-slides clone>
 ```
 
 PDF of a Word file (updates fields and the table of contents; needs
@@ -86,6 +95,15 @@ format:
   twinrise-docx: default
 ```
 
+Slides: install the fonts of `fonts/` (`dist/fonts/` in a build), then
+make a deck with [charter-slides](https://github.com/aghribi/charter-slides)
+(Quarto and uv):
+
+```sh
+uv run <charter-slides>/tools/charter.py deck slides my-talk
+cd my-talk && quarto render slides.qmd
+```
+
 Web: `tokens/twinrise.css` defines `--twinrise-<colour>` and
 `--twinrise-text-<element>`.
 
@@ -93,7 +111,7 @@ Web: `tokens/twinrise.css` defines `--twinrise-<colour>` and
 
 ```sh
 uv run pytest
-uvx ruff check . && uvx ruff format --check . && uvx pycodestyle --exclude=.venv,.git,__pycache__,build,dist .
+uvx ruff check . && uvx ruff format --check . && uvx pycodestyle --max-doc-length=72 --exclude=.venv,.git,__pycache__,build,dist .
 ```
 
 Work on a branch, open a merge request on the reference repository.
@@ -102,9 +120,9 @@ version in `pyproject.toml`; the CI then builds the archive.
 
 ## Licences
 
-- Code (`src/`, `tests/`, `scripts/`, `latex/*.cls`, `quarto/`): MIT, see `LICENSE`.
+- Code (`src/`, `tests/`, `scripts/`, `latex/*.cls`, `quarto/`, `slides/charter.yml`, the generated files of `slides/build/`): MIT, see `LICENSE`.
 - Fonts: Schibsted Grotesk, SIL Open Font License 1.1, see `fonts/OFL.txt`.
-- TwinRISE logos and the Word templates: all rights reserved, TwinRISE consortium. Use them for TwinRISE work only.
+- TwinRISE logos, the Word templates and the PowerPoint template (`slides/TwinRISE-template.pptx`, its renderings in `slides/build/`): all rights reserved, TwinRISE consortium. Use them for TwinRISE work only.
 - EU emblem: European Commission, under the EU emblem rules (https://commission.europa.eu/resources-partners/european-commission-visual-identity_en).
 
 ## Cite

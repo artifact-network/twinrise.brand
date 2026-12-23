@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this kit, please cite it as below."
 type: software
 title: "TwinRISE brand kit"
-abstract: "Logos, fonts, colours and the Word, LaTeX and Quarto templates of the TwinRISE project (Horizon Europe, grant 101287548)."
-version: "1.0.1"
+abstract: "Logos, fonts, colours, the Word, LaTeX and Quarto templates and the slides charter of the TwinRISE project (Horizon Europe, grant 101287548)."
+version: "1.1.0"
 license: MIT
 repository-code: "https://gitlab.in2p3.fr/artifact-network/twinrise/brand"
 authors:
