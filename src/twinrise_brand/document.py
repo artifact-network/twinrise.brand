@@ -328,9 +328,15 @@ def make(template, md_path, dst, brand):
     cream = brand.hex(brand.text["box"]["ground"])
     bar = brand.hex(brand.graphics["box-bar"]["color"])
     rule = brand.hex(brand.graphics["rule"]["color"])
-    for kind, text in items:
+    # Keep with the next paragraph: a lead-in with its list, the last
+    # paragraph with the disclaimer (never alone on a page).
+    keeps = {len(items) - 1} | {
+        i for i in range(len(items) - 1) if items[i + 1][0] in ("li", "ol")
+    }
+    for i, (kind, text) in enumerate(items):
         if kind == "h1":
             continue
+        keep = "<w:keepNext/>" if i in keeps else ""
         if kind != "ol":
             ol = None
         if kind in ("h2", "h3"):
@@ -341,7 +347,7 @@ def make(template, md_path, dst, brand):
         elif kind == "li":
             d.para(
                 text,
-                f'<w:pStyle w:val="{d.sid["list"]}"/><w:numPr>'
+                f'<w:pStyle w:val="{d.sid["list"]}"/>{keep}<w:numPr>'
                 f'<w:ilvl w:val="0"/><w:numId w:val="{d.bullets}"/>'
                 '</w:numPr><w:spacing w:after="80"/>',
             )
@@ -349,21 +355,21 @@ def make(template, md_path, dst, brand):
             ol = ol or d.ordered_num()
             d.para(
                 text,
-                f'<w:pStyle w:val="{d.sid["list"]}"/><w:numPr>'
+                f'<w:pStyle w:val="{d.sid["list"]}"/>{keep}<w:numPr>'
                 f'<w:ilvl w:val="0"/><w:numId w:val="{ol}"/>'
                 '</w:numPr><w:spacing w:after="80"/>',
             )
         elif kind == "quote":
             d.para(
                 text,
-                '<w:pBdr><w:left w:val="single" w:sz="24" '
+                f'{keep}<w:pBdr><w:left w:val="single" w:sz="24" '
                 f'w:space="8" w:color="{bar}"/></w:pBdr>'
                 f'<w:shd w:val="clear" w:color="auto" w:fill="{cream}"/>'
                 '<w:spacing w:before="120" w:after="240"/>'
                 '<w:ind w:left="170" w:right="170"/>',
             )
         else:
-            d.para(text, '<w:spacing w:after="140"/>')
+            d.para(text, f'{keep}<w:spacing w:after="140"/>')
 
     # MGA Art. 17.3 disclaimer, once, at the end (the footer carries
     # the emblem and the grant number on every page)
@@ -371,7 +377,7 @@ def make(template, md_path, dst, brand):
         brand.disclaimer,
         '<w:pBdr><w:top w:val="single" w:sz="4" '
         f'w:space="6" w:color="{rule}"/></w:pBdr>'
-        '<w:spacing w:before="480"/><w:jc w:val="both"/>',
+        '<w:spacing w:before="240"/><w:jc w:val="both"/>',
         d.rpr("disclaimer"),
     )
     label = f"{title} · {meta.get('Version', '').split(',')[0]}".strip(" ·")

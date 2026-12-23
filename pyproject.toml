@@ -1,6 +1,6 @@
 [project]
 name = "twinrise-brand"
-version = "1.0.0"
+version = "1.0.1"
 description = "TwinRISE brand kit: logos, fonts, colours, Word, LaTeX and Quarto."
 license = "MIT"
 readme = "README.md"

@@ -102,6 +102,8 @@
   \pretocmd{\section}{\clearpage}{}{}
 \fi
 
+% A lead-in stays on the page of the list it introduces.
+\setlist{beginpenalty=10000}
 \setlist[itemize]{label={\color{tr-text-body}\textbullet}}
 \setlist[enumerate]{label={\color{tr-text-list-number}\bfseries
   \arabic*.}}

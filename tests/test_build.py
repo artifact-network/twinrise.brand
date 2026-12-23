@@ -24,7 +24,11 @@ def test_build_and_contrast(tmp_path):
             )
         assert brand.grant in footer
     with zipfile.ZipFile(word / cli.SHORT) as z:
-        assert "Views and opinions" in z.read("word/document.xml").decode()
+        body = z.read("word/document.xml").decode()
+    assert "Views and opinions" in body
+    # the paragraph before the first list item keeps with it
+    lead = body[: body.index("<w:numPr>")].rsplit("<w:p>", 2)[1]
+    assert "<w:keepNext/>" in lead
     assert len(list((dist / "logos" / "png").glob("*.png"))) == 14
 
 
