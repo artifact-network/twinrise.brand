@@ -33,6 +33,14 @@ def test_build_and_contrast(tmp_path):
     indico = (dist / "web" / "indico.css").read_text()
     assert indico.startswith("@import url('https://fonts.googleapis.com/")
     assert f"--twinrise-sunrise: #{brand.hex('sunrise')};" in indico
+    # the slides charter reads the same brand file
+    slides = dist / "slides"
+    assert (slides / "_brand.yml").read_text() == (
+        cli.ROOT / "brand.yml"
+    ).read_text()
+    ext = slides / "build" / "_extensions" / "TwinRISE"
+    assert (ext / "_extension.yml").is_file()
+    assert len(list((ext / "backgrounds").glob("*.png"))) >= 4
 
 
 def test_archive(tmp_path):
