@@ -26,6 +26,7 @@
 \RequirePackage{fancyhdr}
 \RequirePackage{titlesec}
 \RequirePackage{enumitem}
+\RequirePackage{needspace}
 \RequirePackage[font={color=tr-text-caption},labelfont=bf]{caption}
 \RequirePackage{tikz}
 
@@ -103,6 +104,10 @@
 \iftr@deliverable
   \pretocmd{\section}{\clearpage}{}{}
 \fi
+% A heading needs room for a few lines after it, or it moves to the
+% next page: a lead-in glued to its list leaves no break point after it.
+\pretocmd{\section}{\Needspace{8\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
 
 % A lead-in stays on the page of the list it introduces.
 \setlist{beginpenalty=10000}
