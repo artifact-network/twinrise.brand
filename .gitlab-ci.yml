@@ -2,7 +2,7 @@ stages: [test, build, deploy]
 
 include:
   - project: artifact-network/commons/ci-templates
-    ref: v1.10
+    ref: v1.11
     file:
       - templates/python-lint.yml
       - templates/secret-detection.yml
