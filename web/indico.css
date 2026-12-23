@@ -177,3 +177,12 @@ header.page-header .i-button.icon-only:hover {
   color: var(--twinrise-indigo) !important;
   border-top: 1px solid var(--twinrise-indigo-15);
 }
+
+/* Timetable: a contribution outside any session has no colour of its
+   own (Indico takes it from the session). Give it the session pair
+   used in TwinRISE events, Indico palette #DFEBFF / #0F264F; entries
+   with a colour carry it inline, which overrides this rule. */
+.timetableBlock.timetableContribution {
+  background-color: #DFEBFF;
+  color: #0F264F;
+}
