@@ -111,7 +111,7 @@ Web: `tokens/twinrise.css` defines `--twinrise-<colour>` and
 
 ```sh
 uv run pytest
-uvx ruff check . && uvx ruff format --check . && uvx pycodestyle --exclude=.venv,.git,__pycache__,build,dist .
+uvx ruff check . && uvx ruff format --check . && uvx pycodestyle --max-doc-length=72 --exclude=.venv,.git,__pycache__,build,dist .
 ```
 
 Work on a branch, open a merge request on the reference repository.

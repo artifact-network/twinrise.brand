@@ -148,7 +148,7 @@ def examples(dist=DIST):
 
 
 def archive(dist=DIST):
-    """Zip dist, README and LICENSE into twinrise-brand-<version>.zip."""
+    """Zip dist, README and LICENSE into twinrise-brand-<ver>.zip."""
     name = f"twinrise-brand-{__version__}"
     out = dist.parent / f"{name}.zip"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:

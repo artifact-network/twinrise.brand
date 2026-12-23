@@ -1,4 +1,4 @@
-"""WCAG 2.1 contrast of the colour use in project.yml and in .docx files.
+"""WCAG 2.1 contrast of the colour use in project.yml and .docx files.
 
 Text needs 4.5:1, large text (18 pt, or 14 pt bold) 3:1 (SC 1.4.3);
 lines and fills 3:1 (SC 1.4.11).
@@ -32,7 +32,7 @@ def needed(pt, bold):
 
 
 def check_usage(brand):
-    """(element, ratio, needed) for every failing entry of project.yml."""
+    """(element, ratio, needed) per failing entry of project.yml."""
     fails = []
     for name, e in brand.text.items():
         r = ratio(brand.hex(e["color"]), brand.hex(e["ground"]))
