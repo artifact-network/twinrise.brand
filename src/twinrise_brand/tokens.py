@@ -2,6 +2,7 @@
 
 import json
 import zipfile
+from urllib.parse import quote_plus
 
 from .contrast import ratio
 from .docx import FAMILY
@@ -75,6 +76,16 @@ def css(brand):
         "/* TwinRISE colours, generated from brand.yml and "
         "project.yml. */\n:root {\n" + "\n".join(lines) + "\n}\n"
     )
+
+
+def indico(brand, rules):
+    """Indico event CSS: font import, colour tokens, then rules."""
+    weights = ";".join(str(w) for w in brand.weights)
+    url = (
+        "https://fonts.googleapis.com/css2?family="
+        f"{quote_plus(FAMILY)}:wght@{weights}&display=swap"
+    )
+    return f"@import url('{url}');\n\n{css(brand)}\n{rules}"
 
 
 def latex_escape(s):

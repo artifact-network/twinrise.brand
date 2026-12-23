@@ -52,6 +52,11 @@ def build(dist=DIST):
     with zipfile.ZipFile(word / REPORT) as z:
         theme = z.read("word/theme/theme1.xml")
     sty = tokens.write(brand, dist, theme) / "twinrise-brand.sty"
+    web = dist / "web"
+    web.mkdir()
+    (web / "indico.css").write_text(
+        tokens.indico(brand, (ROOT / "web" / "indico.css").read_text())
+    )
 
     latex = dist / "latex"
     latex.mkdir()

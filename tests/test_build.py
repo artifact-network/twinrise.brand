@@ -30,6 +30,9 @@ def test_build_and_contrast(tmp_path):
     lead = body[: body.index("<w:numPr>")].rsplit("<w:p>", 2)[1]
     assert "<w:keepNext/>" in lead
     assert len(list((dist / "logos" / "png").glob("*.png"))) == 14
+    indico = (dist / "web" / "indico.css").read_text()
+    assert indico.startswith("@import url('https://fonts.googleapis.com/")
+    assert f"--twinrise-sunrise: #{brand.hex('sunrise')};" in indico
 
 
 def test_archive(tmp_path):

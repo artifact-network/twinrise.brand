@@ -1,0 +1,179 @@
+/* TwinRISE theme for Indico event pages. The build prepends the font
+   import and the colour tokens; upload dist/web/indico.css as the
+   event's custom CSS (Layout > Stylesheet).
+   Sunrise is used only for large text and rules (3.3:1 on white);
+   body links and buttons stay indigo. The logo is the event's own
+   logo asset (twinrise_logo-dark.png on the indigo title box). */
+
+body {
+  background: var(--twinrise-white) !important;
+  font-family: var(--twinrise-font);
+  color: var(--twinrise-indigo);
+}
+
+/* Top toolbar */
+header.page-header {
+  background: var(--twinrise-indigo) !important;
+}
+header.page-header .i-button.icon-only {
+  color: var(--twinrise-white) !important;
+}
+header.page-header .i-button.icon-only:hover {
+  color: var(--twinrise-light-orange) !important;
+}
+
+/* Title box */
+.confTitleBox {
+  background: var(--twinrise-indigo) !important;
+  border-radius: 0;
+}
+.confTitle h1 a,
+.confTitle h1 a:hover {
+  color: var(--twinrise-white) !important;
+  text-decoration: none;
+  border-bottom: none;
+}
+.confTitle h1 span[itemprop="title"] {
+  font-family: var(--twinrise-font) !important;
+  font-weight: 700 !important;
+  line-height: 1.1;
+}
+.confTitle h1 a .conference-title-link {
+  display: flex !important;
+  align-items: center;
+  gap: 24px;
+}
+.confLogoBannerBox img.confLogo {
+  height: 40px;
+  width: auto;
+  max-width: none;
+  margin-right: 16px;
+}
+
+/* Dates, place and time zone */
+.confSubTitleBox {
+  background: var(--twinrise-cream) !important;
+  border-bottom: 2px solid var(--twinrise-sunrise);
+}
+.confSubTitleBox,
+.confSubTitleBox * {
+  color: var(--twinrise-indigo) !important;
+}
+
+/* Left menu */
+.conf_leftMenu a {
+  font-family: var(--twinrise-font) !important;
+  color: var(--twinrise-indigo) !important;
+  border-radius: 6px;
+}
+.conf_leftMenu a:hover {
+  background: var(--twinrise-orange-20);
+}
+.conf_leftMenu li.selected > a,
+.conf_leftMenu .menuConfSelected > a {
+  background: var(--twinrise-cream) !important;
+  box-shadow: inset 3px 0 0 var(--twinrise-sunrise);
+  font-weight: 600;
+}
+
+/* Buttons */
+.i-button:not(.icon-only) {
+  font-family: var(--twinrise-font) !important;
+  background: var(--twinrise-indigo) !important;
+  color: var(--twinrise-white) !important;
+  border: 1px solid var(--twinrise-indigo) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+.i-button:not(.icon-only):hover,
+.i-button:not(.icon-only):focus {
+  background: var(--twinrise-orange-20) !important;
+  color: var(--twinrise-indigo) !important;
+}
+
+/* Content */
+.page-content,
+.conferenceDetails {
+  font-family: var(--twinrise-font);
+  color: var(--twinrise-indigo);
+}
+.page-content h1,
+.page-content h3,
+.conferenceDetails h1,
+.conferenceDetails h3,
+.title-with-actions h1,
+.title-with-actions h3 {
+  font-family: var(--twinrise-font) !important;
+  font-weight: 700 !important;
+  color: var(--twinrise-text-heading-1) !important;
+}
+.page-content h2,
+.conferenceDetails h2,
+.title-with-actions h2 {
+  font-family: var(--twinrise-font) !important;
+  font-weight: 700 !important;
+  color: var(--twinrise-text-heading-2) !important;
+}
+.page-content a,
+.conferenceDetails a,
+.footer a {
+  color: var(--twinrise-indigo) !important;
+  text-decoration: none;
+  border-bottom: 1px solid var(--twinrise-sunrise);
+}
+.page-content a:hover,
+.conferenceDetails a:hover,
+.footer a:hover {
+  background: var(--twinrise-orange-20);
+}
+
+/* Home page: description and event information */
+.conferenceDetails {
+  padding: 24px;
+  margin: 24px 0;
+  background: var(--twinrise-cream);
+  border-radius: 8px;
+}
+.conferenceDetails .description {
+  color: var(--twinrise-indigo);
+  max-width: 70ch;
+  line-height: 1.5;
+}
+.conferenceDetails .infogrid {
+  border-top: 1px solid var(--twinrise-indigo-15);
+  padding-top: 16px;
+}
+.conferenceDetails .infogrid i {
+  color: var(--twinrise-indigo) !important;
+}
+
+/* Panels */
+.i-box,
+.timetable-item,
+.timetable-block {
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.i-box-header {
+  border-radius: 8px 8px 0 0 !important;
+}
+
+/* Tables */
+.page-content table th,
+.conferenceDetails table th {
+  font-weight: 600;
+  color: var(--twinrise-indigo);
+  border-bottom: 2px solid var(--twinrise-indigo) !important;
+}
+.page-content table td,
+.conferenceDetails table td {
+  border-bottom: 1px solid var(--twinrise-indigo-15) !important;
+}
+
+/* Footer */
+.footer {
+  background: var(--twinrise-cream) !important;
+  color: var(--twinrise-indigo) !important;
+  border-top: 1px solid var(--twinrise-indigo-15);
+}

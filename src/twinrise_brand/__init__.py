@@ -20,6 +20,7 @@ class Brand:
     graphics: dict
     grant: str
     disclaimer: str
+    weights: tuple
 
     def hex(self, name):
         """Six hex digits, upper case, no '#', of a palette name."""
@@ -43,4 +44,5 @@ def load(root=ROOT):
         project["graphics"],
         project["grant"],
         " ".join(project["disclaimer"].split()),
+        tuple(brand["typography"]["fonts"][0]["weight"]),
     )
